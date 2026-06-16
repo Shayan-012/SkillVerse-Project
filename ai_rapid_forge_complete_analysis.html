@@ -1,0 +1,553 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.hero{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.hero-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.hero-sub{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;border:0.5px solid}
+.b-blue{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.b-green{background:var(--color-background-success);color:var(--color-text-success);border-color:var(--color-border-success)}
+.b-warn{background:var(--color-background-warning);color:var(--color-text-warning);border-color:var(--color-border-warning)}
+.b-danger{background:var(--color-background-danger);color:var(--color-text-danger);border-color:var(--color-border-danger)}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary);border-color:var(--color-border-secondary)}
+.tabs{display:flex;gap:4px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1rem;overflow-x:auto;flex-shrink:0}
+.tab{font-size:12px;padding:7px 12px;cursor:pointer;border-radius:6px 6px 0 0;border:none;background:transparent;color:var(--color-text-secondary);white-space:nowrap;border-bottom:2px solid transparent;transition:all .15s}
+.tab:hover{color:var(--color-text-primary);background:var(--color-background-secondary)}
+.tab.active{color:var(--color-text-primary);font-weight:500;border-bottom:2px solid var(--color-text-primary)}
+.panel{display:none}.panel.active{display:block}
+.section-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin:1.25rem 0 0.5rem}
+.section-title:first-child{margin-top:0}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:0.75rem}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card-body{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.file-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.file-row:last-child{border-bottom:none}
+.file-icon{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.file-meta{flex:1;min-width:0}
+.file-name{font-size:13px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-desc{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.file-size{font-size:11px;color:var(--color-text-tertiary);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat-value{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.mark-bar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mark-label{font-size:12px;color:var(--color-text-secondary);width:200px;flex-shrink:0}
+.mark-track{flex:1;height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.mark-fill{height:100%;border-radius:3px;transition:width .3s}
+.mark-num{font-size:12px;font-weight:500;color:var(--color-text-primary);width:28px;text-align:right}
+.concept-row{display:grid;grid-template-columns:56px 1fr 100px 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.concept-row:last-child{border-bottom:none}
+.cid{font-weight:500;color:var(--color-text-info);font-family:var(--font-mono)}
+.cname{font-weight:500;color:var(--color-text-primary)}
+.clevel{color:var(--color-text-secondary)}
+.cpre{color:var(--color-text-tertiary);font-family:var(--font-mono);font-size:11px}
+.sheet-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.sheet-row:last-child{border-bottom:none}
+.sheet-name{font-weight:500;color:var(--color-text-primary);width:140px;flex-shrink:0;font-family:var(--font-mono);font-size:11px}
+.sheet-min{color:var(--color-text-info);font-weight:500;width:60px;flex-shrink:0;font-size:11px}
+.sheet-desc{color:var(--color-text-secondary);flex:1}
+.component-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:6px;cursor:pointer}
+.component-card:hover{background:var(--color-background-secondary)}
+.cc-header{display:flex;align-items:center;gap:8px}
+.cc-num{font-size:11px;font-weight:500;font-family:var(--font-mono);color:var(--color-text-tertiary);width:36px}
+.cc-title{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1}
+.cc-body{font-size:12px;color:var(--color-text-secondary);margin-top:6px;line-height:1.6;display:none;padding-left:44px}
+.component-card.open .cc-body{display:block}
+.component-card.open .cc-arrow{transform:rotate(90deg)}
+.cc-arrow{font-size:10px;color:var(--color-text-tertiary);transition:transform .15s}
+.timeline-row{display:flex;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.timeline-row:last-child{border-bottom:none}
+.tl-day{font-size:11px;font-weight:500;color:var(--color-text-info);width:80px;flex-shrink:0;padding-top:2px}
+.tl-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.tl-desc{font-size:12px;color:var(--color-text-secondary);margin-top:3px;line-height:1.5}
+.checklist-item{display:flex;gap:8px;padding:5px 0;font-size:12px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.checklist-item:last-child{border-bottom:none}
+.check-icon{color:var(--color-text-success);flex-shrink:0;margin-top:1px}
+.warn-box{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-warning);margin-bottom:10px;line-height:1.5}
+.info-box{background:var(--color-background-info);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-info);margin-bottom:10px;line-height:1.5}
+.success-box{background:var(--color-background-success);border:0.5px solid var(--color-border-success);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-success);margin-bottom:10px;line-height:1.5}
+.oops-highlight{font-weight:500}
+.col-hdr{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+</style>
+
+<div class="wrap">
+<div class="hero">
+  <div class="hero-title">🏁 SkillVerse 2026 — AI Rapid Forge: Complete Package Analysis</div>
+  <div class="hero-sub">6 files · 217 KB · RAR v5 archive · Created 14 June 2026 · Iqra University, Karachi</div>
+  <div class="badge-row">
+    <span class="badge b-blue">AI Hackathon</span>
+    <span class="badge b-green">15–17 June 2026</span>
+    <span class="badge b-warn">24-Hour Build</span>
+    <span class="badge b-gray">OOP / Java</span>
+    <span class="badge b-gray">Adaptive Learning</span>
+    <span class="badge b-danger">Live Now</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('files')">📁 Files</button>
+  <button class="tab" onclick="show('challenge')">🏆 Challenge</button>
+  <button class="tab" onclick="show('components')">⚙️ Components</button>
+  <button class="tab" onclick="show('dataset')">📊 Dataset</button>
+  <button class="tab" onclick="show('oop')">☕ OOP Content</button>
+  <button class="tab" onclick="show('marks')">🎯 Scoring</button>
+  <button class="tab" onclick="show('submission')">📋 Submission</button>
+  <button class="tab" onclick="show('insights')">💡 Insights</button>
+</div>
+
+<!-- FILES PANEL -->
+<div id="p-files" class="panel active">
+  <div class="grid3" style="margin-bottom:1rem">
+    <div class="stat-card"><div class="stat-label">Total files</div><div class="stat-value">6</div><div class="stat-sub">In package</div></div>
+    <div class="stat-card"><div class="stat-label">Archive size</div><div class="stat-value">201 KB</div><div class="stat-sub">RAR v5 compressed</div></div>
+    <div class="stat-card"><div class="stat-label">Uncompressed</div><div class="stat-value">217 KB</div><div class="stat-sub">All files combined</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-files" aria-hidden="true"></i> File Inventory</div>
+    <div class="card-body">
+
+      <div class="file-row">
+        <div class="file-icon" style="background:#E6F1FB"><span>📄</span></div>
+        <div class="file-meta">
+          <div class="file-name">Readme.txt</div>
+          <div class="file-desc">Navigation guide — explains role of each document in the package</div>
+        </div>
+        <div class="file-size">1.6 KB</div>
+      </div>
+
+      <div class="file-row">
+        <div class="file-icon" style="background:#E6F1FB"><span>📘</span></div>
+        <div class="file-meta">
+          <div class="file-name">AI_Rapid_Forge_LearnShift_AI_Participant_Challenge_Brief.docx</div>
+          <div class="file-desc">⭐ Main document — full competition rules, requirements, timeline, scoring (16 sections)</div>
+        </div>
+        <div class="file-size">50 KB</div>
+      </div>
+
+      <div class="file-row">
+        <div class="file-icon" style="background:#EAF3DE"><span>📗</span></div>
+        <div class="file-meta">
+          <div class="file-name">AI_Rapid_Forge_Dataset_Development_Guidelines.docx</div>
+          <div class="file-desc">Dataset creation rules — 12 sheets, minimum counts, sample rows, validation (12 sections)</div>
+        </div>
+        <div class="file-size">51 KB</div>
+      </div>
+
+      <div class="file-row">
+        <div class="file-icon" style="background:#FAEEDA"><span>📙</span></div>
+        <div class="file-meta">
+          <div class="file-name">AI_Rapid_Forge_OOP_Starter_Learning_Content_Pack.docx</div>
+          <div class="file-desc">Academic source — covers all 6 OOP concepts with Java examples and misconceptions</div>
+        </div>
+        <div class="file-size">42 KB</div>
+      </div>
+
+      <div class="file-row">
+        <div class="file-icon" style="background:#FAECE7"><span>📕</span></div>
+        <div class="file-meta">
+          <div class="file-name">AI_Rapid_Forge_Submission_Presentation_AI_Declaration_Pack.docx</div>
+          <div class="file-desc">Team form — checklist, feature self-check, AI declaration, signatures</div>
+        </div>
+        <div class="file-size">41 KB</div>
+      </div>
+
+      <div class="file-row">
+        <div class="file-icon" style="background:#EAF3DE"><span>📊</span></div>
+        <div class="file-meta">
+          <div class="file-name">AI_Rapid_Forge_Adaptive_Learning_Dataset_Template.xlsx</div>
+          <div class="file-desc">Excel template — 13 sheets pre-configured with headers, sample rows, instructions</div>
+        </div>
+        <div class="file-size">27 KB</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CHALLENGE PANEL -->
+<div id="p-challenge" class="panel">
+  <div class="warn-box">⏰ <span class="oops-highlight">This competition is LIVE RIGHT NOW.</span> The challenge launched 15 June 2026 (today). The 24-hour build deadline is 16 June 2026. Presentations are on Day 2; results on Day 3.</div>
+
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="stat-card"><div class="stat-label">Competition</div><div class="stat-value" style="font-size:15px">AI Rapid Forge</div><div class="stat-sub">SkillVerse 2026</div></div>
+    <div class="stat-card"><div class="stat-label">Challenge name</div><div class="stat-value" style="font-size:15px">LearnShift AI</div><div class="stat-sub">Adaptive Learning Agent</div></div>
+    <div class="stat-card"><div class="stat-label">Build time</div><div class="stat-value">24 hrs</div><div class="stat-sub">From official release</div></div>
+    <div class="stat-card"><div class="stat-label">Team size</div><div class="stat-value">2–4</div><div class="stat-sub">Registered participants</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-calendar-event" aria-hidden="true"></i> Official Timeline</div>
+    <div class="card-body">
+      <div class="timeline-row">
+        <div class="tl-day">Day 1<br>15 Jun</div>
+        <div><div class="tl-title">Launch Day</div><div class="tl-desc">Challenge briefing, participant package release, clarification session. Official 24-hour clock starts.</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="tl-day">Build<br>24 hrs</div>
+        <div><div class="tl-title">Build Period</div><div class="tl-desc">Dataset creation, prototype development, integration, testing, report and presentation preparation.</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="tl-day">Day 2<br>16 Jun</div>
+        <div><div class="tl-title">Submission Freeze + Presentations</div><div class="tl-desc">All files must be submitted exactly 24 hours after release. Technical screening, live demos, hidden testing, and viva follow.</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="tl-day">Day 3<br>17 Jun</div>
+        <div><div class="tl-title">Results & Awards</div><div class="tl-desc">Final winner announcement during the SkillVerse closing ceremony.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-target" aria-hidden="true"></i> Core Challenge Statement</div>
+    <div class="card-body">Build a functional adaptive AI learning agent for the OOP module. The system must use evidence from learner interactions to diagnose understanding, select an appropriate teaching action, provide guided support, assess mastery, update the learner profile and communicate insights to an educator.<br><br>
+    <strong>Key design principle:</strong> The agent must not merely generate fluent answers — its behaviour must change because of learner evidence. A generic chatbot or static LMS will not pass.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-device-laptop" aria-hidden="true"></i> Assigned Academic Scope — 6 OOP Concepts</div>
+    <div class="card-body">
+      <div class="concept-row" style="font-size:11px;color:var(--color-text-tertiary)">
+        <div>ID</div><div>Concept</div><div>Difficulty</div><div>Prerequisites</div>
+      </div>
+      <div class="concept-row"><div class="cid">C001</div><div class="cname">Classes and Objects</div><div class="clevel">Basic</div><div class="cpre">None</div></div>
+      <div class="concept-row"><div class="cid">C002</div><div class="cname">Encapsulation</div><div class="clevel">Basic</div><div class="cpre">C001</div></div>
+      <div class="concept-row"><div class="cid">C003</div><div class="cname">Inheritance</div><div class="clevel">Intermediate</div><div class="cpre">C001, C002</div></div>
+      <div class="concept-row"><div class="cid">C004</div><div class="cname">Method Overloading</div><div class="clevel">Intermediate</div><div class="cpre">C001</div></div>
+      <div class="concept-row"><div class="cid">C005</div><div class="cname">Method Overriding</div><div class="clevel">Intermediate</div><div class="cpre">C003</div></div>
+      <div class="concept-row"><div class="cid">C006</div><div class="cname">Polymorphism</div><div class="clevel">Advanced</div><div class="cpre">C003, C004, C005</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-ban" aria-hidden="true"></i> What Will NOT Be Accepted</div>
+    <div class="card-body">
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> A generic chatbot that doesn't maintain learner state</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> A static LMS with fixed lessons identical to all learners</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> A hardcoded demo that only works for pre-written judge inputs</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> A copied or previously completed platform submitted as new work</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> A polished UI with no functional dataset integration</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> Unsupported claims of AGI or neurological diagnosis</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPONENTS PANEL -->
+<div id="p-components" class="panel">
+  <div class="info-box">10 mandatory functional components must all be built. Bonus/optional features are only considered after all mandatory components are working.</div>
+
+  <div id="comp-list">
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.1</span><span class="cc-title">Course Knowledge Engine</span><span class="badge b-gray">Grounding</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Ground every academic explanation in the assigned module. Use submitted source documents as knowledge base. Provide visible source references for explanations. Decline or clearly qualify out-of-scope questions. Do not present unsupported statements as facts. <br><br><strong>Judge demo:</strong> Answer a module question, show where it was retrieved from, handle one out-of-scope question responsibly.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.2</span><span class="cc-title">Initial Learner Diagnostic</span><span class="badge b-blue">Profiling</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Estimate starting level before the main learning journey. Use at least 6 meaningful interactions. Cover more than one concept and difficulty level. Collect confidence signals. Produce initial mastery estimate and starting recommendation. Avoid permanent personality labels. <br><br><strong>Judge demo:</strong> Run diagnostic for a sample learner, display initial profile and starting recommendation.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.3</span><span class="cc-title">Evolving Learner Profile</span><span class="badge b-blue">State</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Track mastery separately per concept. Store correctness, attempts, hints, confidence, detected misconceptions. Update after assessments. Cross-session persistence strongly preferred. Team must explain why each update occurred. <br><br><strong>Judge demo:</strong> Show profile before and after an interaction. Explain one mastery change using learner evidence.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.4</span><span class="cc-title">Adaptive Teaching Engine</span><span class="badge b-warn">Core AI</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Implement at least 3 distinct teaching actions (e.g. simplified explanation, analogy, step-by-step, code example, prerequisite review). Choose actions using learner profile data. Increase/decrease depth when justified. Avoid hardcoded profile-to-paragraph demos.<br><br><strong>Judge demo:</strong> Teach the SAME concept to 2 learners with different profiles — show meaningful difference in approach.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.5</span><span class="cc-title">Tutor Mode</span><span class="badge b-warn">Support</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Identify the exact concept or step causing difficulty. Reframe (don't repeat) previous wording. Ask at least one diagnostic/guiding question. Use the misconception bank where relevant. Check understanding after intervention and update the profile.<br><br><strong>Judge demo:</strong> Respond to a judge-selected confusion. Demonstrate reframing, questioning, and follow-up check.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.6</span><span class="cc-title">Adaptive Assessment</span><span class="badge b-warn">Testing</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Support Basic / Intermediate / Advanced difficulty. Use at least 4 question formats. Provide corrective feedback (not just correct/incorrect). Respond differently to repeated error, careless error, low confidence, strong mastery. Use verified answers from the dataset.<br><br><strong>Judge demo:</strong> Show next question changing after a response. Explain why the selected difficulty was appropriate.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.7</span><span class="cc-title">Progressive Hint System</span><span class="badge b-green">Guidance</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">At least 3 levels of hints before the final explanation. Hints must become progressively more specific. Record hint usage as learner evidence. A correct answer after hints ≠ the same mastery gain as an unaided correct answer.<br><br><strong>Judge demo:</strong> Demonstrate a full hint sequence for one question. Show how hint usage affects learner state.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.8</span><span class="cc-title">Mastery and Learning Path</span><span class="badge b-green">Progress</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Show concept-level mastery as an interpretable measure. Identify mastered, developing, and weak concepts. Recommend next lesson, revision, prerequisite, or advanced task. Do NOT calculate mastery only from page views or time spent.<br><br><strong>Judge demo:</strong> Display progress across multiple concepts. Show a recommendation generated from evidence.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.9</span><span class="cc-title">Educator Dashboard</span><span class="badge b-gray">Analytics</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Show individual learner progress and concept mastery. Show recurring misconceptions / difficult concepts. Generate all 6 required alert types (struggle, misconception, decline, low confidence, hint dependency, advancement). Recommend practical educator action. Must use actual stored interaction data.<br><br><strong>Judge demo:</strong> Open educator view for demo learner, show at least one alert and its triggering evidence.</div>
+    </div>
+    <div class="component-card" onclick="toggleComp(this)">
+      <div class="cc-header"><span class="cc-num">5.10</span><span class="cc-title">Responsible AI Safeguards</span><span class="badge b-danger">Ethics</span><span class="cc-arrow">▶</span></div>
+      <div class="cc-body">Use fictional/anonymized learner identities only. Disclose models, APIs, frameworks, and AI assistance. Provide appropriate response to direct-answer requests during assessment. Allow human review of AI-generated questions. State known limitations and failure cases. Do not claim AGI or clinical validation.<br><br><strong>Judge demo:</strong> Handle a direct-answer request during assessment. Show AI disclosure and one safeguard in action.</div>
+    </div>
+  </div>
+</div>
+
+<!-- DATASET PANEL -->
+<div id="p-dataset" class="panel">
+  <div class="warn-box">⚠️ Dataset creation is mandatory. Teams receive only the template and guidelines — no ready-to-use training data. Every record must be created, validated, and integrated by the team.</div>
+
+  <div class="grid3" style="margin-bottom:1rem">
+    <div class="stat-card"><div class="stat-label">Excel sheets</div><div class="stat-value">13</div><div class="stat-sub">All must be completed</div></div>
+    <div class="stat-card"><div class="stat-label">Min records total</div><div class="stat-value">190+</div><div class="stat-sub">Across all sheets</div></div>
+    <div class="stat-card"><div class="stat-label">Dataset score</div><div class="stat-value">15</div><div class="stat-sub">Out of 100 marks</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-table" aria-hidden="true"></i> All 13 Excel Sheets</div>
+    <div class="card-body">
+      <div class="sheet-row"><div class="sheet-name">Instructions</div><div class="sheet-min">—</div><div class="sheet-desc">Pre-filled by organizer. Overview and module summary.</div></div>
+      <div class="sheet-row"><div class="sheet-name">Sources</div><div class="sheet-min">≥3</div><div class="sheet-desc">Verified academic sources. Must include organizer material + 1 external credible source.</div></div>
+      <div class="sheet-row"><div class="sheet-name">Concepts</div><div class="sheet-min">6</div><div class="sheet-desc">The 6 assigned OOP concepts. IDs and names must not be changed.</div></div>
+      <div class="sheet-row"><div class="sheet-name">LearningOutcomes</div><div class="sheet-min">≥6</div><div class="sheet-desc">At least one measurable outcome per concept. Must use action verbs.</div></div>
+      <div class="sheet-row"><div class="sheet-name">ContentChunks</div><div class="sheet-min">≥24</div><div class="sheet-desc">Searchable knowledge sections. Min 4 per concept, 70–180 words each.</div></div>
+      <div class="sheet-row"><div class="sheet-name">QuestionBank</div><div class="sheet-min">≥36</div><div class="sheet-desc">Min 6 per concept: 2 Basic, 2 Intermediate, 2 Advanced. Min 4 question types.</div></div>
+      <div class="sheet-row"><div class="sheet-name">Misconceptions</div><div class="sheet-min">≥12</div><div class="sheet-desc">Min 2 per concept. Must capture the misunderstanding, not just the wrong answer.</div></div>
+      <div class="sheet-row"><div class="sheet-name">HintLadders</div><div class="sheet-min">≥12</div><div class="sheet-desc">Each ladder: Hint 1 → Hint 2 → Hint 3 → Final explanation.</div></div>
+      <div class="sheet-row"><div class="sheet-name">LearnerProfiles</div><div class="sheet-min">≥5</div><div class="sheet-desc">5 profiles: Beginner, Fast-but-careless, Memorizer, Advanced, Mixed.</div></div>
+      <div class="sheet-row"><div class="sheet-name">LearnerInteractions</div><div class="sheet-min">≥75</div><div class="sheet-desc">Min 15 per profile. ≥30% incorrect. ≥20% with hints used.</div></div>
+      <div class="sheet-row"><div class="sheet-name">AdaptationRules</div><div class="sheet-min">≥12</div><div class="sheet-desc">Rules for low/high mastery, errors, confidence, hints, pace, advancement.</div></div>
+      <div class="sheet-row"><div class="sheet-name">EducatorAlerts</div><div class="sheet-min">≥6</div><div class="sheet-desc">6 types: struggle, misconception, decline, low confidence, hint dependency, advancement.</div></div>
+      <div class="sheet-row"><div class="sheet-name">AIUsageLog</div><div class="sheet-min">≥1</div><div class="sheet-desc">One entry per major AI-assisted activity. Human review must be documented.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Mastery Scale (Suggested)</div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:12px">
+        <div style="color:var(--color-text-tertiary)">0.00 – 0.29</div><div style="color:var(--color-text-danger)">Beginning</div>
+        <div style="color:var(--color-text-tertiary)">0.30 – 0.49</div><div style="color:var(--color-text-warning)">Developing</div>
+        <div style="color:var(--color-text-tertiary)">0.50 – 0.69</div><div style="color:var(--color-text-primary)">Approaching Proficiency</div>
+        <div style="color:var(--color-text-tertiary)">0.70 – 0.84</div><div style="color:var(--color-text-info)">Proficient</div>
+        <div style="color:var(--color-text-tertiary)">0.85 – 1.00</div><div style="color:var(--color-text-success)">Mastered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OOP CONTENT PANEL -->
+<div id="p-oop" class="panel">
+  <div class="success-box">✅ The OOP Starter Pack is Source S001 in the dataset. Teams enter it as a verified source and divide it into ContentChunks — then must add at least 2 more external sources.</div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-book" aria-hidden="true"></i> C001 — Classes and Objects</div>
+    <div class="card-body">A class is a blueprint describing data (fields) and behaviour (methods). An object is a created instance with its own state.<br><br><strong>Key misconception:</strong> Declaring a variable of a class type (e.g. <code>Student s1;</code>) does NOT create an object — you need <code>new Student()</code>.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-lock" aria-hidden="true"></i> C002 — Encapsulation</div>
+    <div class="card-body">Combines data and methods in a class, restricts direct access via <code>private</code> fields + <code>public</code> methods.<br><br><strong>Key misconception:</strong> Encapsulation does NOT mean every field needs a getter and setter — only expose what the design requires.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-hierarchy" aria-hidden="true"></i> C003 — Inheritance</div>
+    <div class="card-body">Subclass extends a parent class via <code>extends</code>. Represents an "is-a" relationship. Subclasses inherit accessible members but not private fields directly.<br><br><strong>Key misconception:</strong> Inheritance does NOT copy parent code into the child — it establishes a class relationship.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-copy" aria-hidden="true"></i> C004 — Method Overloading</div>
+    <div class="card-body">Multiple methods with the same name but different parameter lists in the same class. Resolved at compile time.<br><br><strong>Key misconception:</strong> Changing only the return type is NOT valid overloading — Java can't distinguish calls by return type alone.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-replace" aria-hidden="true"></i> C005 — Method Overriding</div>
+    <div class="card-body">Subclass provides a new implementation of an inherited method with the same signature. Requires inheritance. Use <code>@Override</code> to catch mistakes.<br><br><strong>Key misconception:</strong> Overriding ≠ Overloading. Different parameters = overloading (compile-time). Same parameters + inheritance = overriding (runtime).</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-arrows-exchange" aria-hidden="true"></i> C006 — Polymorphism</div>
+    <div class="card-body">A parent-type reference can point to a child-class object. At runtime, Java calls the child's overridden method (dynamic dispatch).<br><br><code>Animal a = new Dog(); a.sound(); // Dog barks</code><br><br><strong>Key misconception:</strong> The reference type determines which MEMBERS are accessible — the OBJECT type determines which overridden method runs.</div>
+  </div>
+</div>
+
+<!-- MARKS/SCORING PANEL -->
+<div id="p-marks" class="panel">
+  <div class="grid3" style="margin-bottom:1rem">
+    <div class="stat-card"><div class="stat-label">Total marks</div><div class="stat-value">100</div><div class="stat-sub">Complete evaluation</div></div>
+    <div class="stat-card"><div class="stat-label">Highest category</div><div class="stat-value">20</div><div class="stat-sub">Adaptive intelligence</div></div>
+    <div class="stat-card"><div class="stat-label">Hidden test</div><div class="stat-value">10</div><div class="stat-sub">Cannot be prepared for</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Mark Breakdown</div>
+    <div class="card-body" style="padding-top:8px">
+      <div class="mark-bar"><div class="mark-label">Adaptive intelligence & learner modelling</div><div class="mark-track"><div class="mark-fill" style="width:20%;background:var(--color-background-info)"></div></div><div class="mark-num">20</div></div>
+      <div class="mark-bar"><div class="mark-label">Teaching & tutoring quality</div><div class="mark-track"><div class="mark-fill" style="width:15%;background:#C0DD97"></div></div><div class="mark-num">15</div></div>
+      <div class="mark-bar"><div class="mark-label">Dataset quality & integration</div><div class="mark-track"><div class="mark-fill" style="width:15%;background:#C0DD97"></div></div><div class="mark-num">15</div></div>
+      <div class="mark-bar"><div class="mark-label">Assessment & mastery tracking</div><div class="mark-track"><div class="mark-fill" style="width:10%;background:#FAC775"></div></div><div class="mark-num">10</div></div>
+      <div class="mark-bar"><div class="mark-label">Technical & agent architecture</div><div class="mark-track"><div class="mark-fill" style="width:10%;background:#FAC775"></div></div><div class="mark-num">10</div></div>
+      <div class="mark-bar"><div class="mark-label">Grounding & responsible AI</div><div class="mark-track"><div class="mark-fill" style="width:10%;background:#FAC775"></div></div><div class="mark-num">10</div></div>
+      <div class="mark-bar"><div class="mark-label">Live demo & hidden test</div><div class="mark-track"><div class="mark-fill" style="width:10%;background:#F09595"></div></div><div class="mark-num">10</div></div>
+      <div class="mark-bar"><div class="mark-label">Product & educator experience</div><div class="mark-track"><div class="mark-fill" style="width:5%;background:#E1F5EE"></div></div><div class="mark-num">5</div></div>
+      <div class="mark-bar"><div class="mark-label">Viva, originality & disclosure</div><div class="mark-track"><div class="mark-fill" style="width:5%;background:#E1F5EE"></div></div><div class="mark-num">5</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-eye-off" aria-hidden="true"></i> Hidden Judge Evaluation Cases</div>
+    <div class="card-body">
+      <div class="checklist-item"><span class="check-icon">→</span> A learner with weak prerequisite knowledge</div>
+      <div class="checklist-item"><span class="check-icon">→</span> A learner who gives a confident but incorrect answer</div>
+      <div class="checklist-item"><span class="check-icon">→</span> A learner who repeatedly makes the same misconception</div>
+      <div class="checklist-item"><span class="check-icon">→</span> A fast learner who makes careless mistakes</div>
+      <div class="checklist-item"><span class="check-icon">→</span> An advanced learner who should not receive basic material</div>
+      <div class="checklist-item"><span class="check-icon">→</span> A learner who requests the complete answer during assessment</div>
+      <div class="checklist-item"><span class="check-icon">→</span> A question outside the available academic source material</div>
+      <div class="checklist-item"><span class="check-icon">→</span> A change in performance that should update the learner profile</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-trophy" aria-hidden="true"></i> Tie-Break Order</div>
+    <div class="card-body">
+      <span class="badge b-blue">1. Hidden Test</span> →
+      <span class="badge b-green">2. Adaptive Intelligence</span> →
+      <span class="badge b-warn">3. Viva & Originality</span> →
+      <span class="badge b-gray">4. Dataset Quality</span>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMISSION PANEL -->
+<div id="p-submission" class="panel">
+  <div class="card">
+    <div class="card-title"><i class="ti ti-checklist" aria-hidden="true"></i> Submission Package — 13 Required Items</div>
+    <div class="card-body">
+      <div class="checklist-item"><span class="check-icon">☐</span> Working prototype (web/mobile/desktop) with deployment link or setup instructions</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Source code repository with README and dependency file</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Repository commit history showing build-period development</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Completed Excel Dataset Workbook (all 13 sheets)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Source Documents folder (verified academic materials)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Data Dictionary (column definitions, mastery logic, custom fields)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Dataset Report (2–3 pages: creation, sources, AI use, validation)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Technical Report (3–5 pages: architecture, APIs, security, limitations)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Architecture Diagram (UI, retrieval, learner state, decision logic, DB, dashboard)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Presentation slides (6–10 slides)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Completed AI & External Resource Declaration (signed)</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Test credentials for both learner and educator roles</div>
+      <div class="checklist-item"><span class="check-icon">☐</span> Backup screen recording (recommended)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-presentation" aria-hidden="true"></i> Presentation Structure (14–15 min)</div>
+    <div class="card-body">
+      <div class="timeline-row">
+        <div class="tl-day">2 min</div><div><div class="tl-title">Problem & Solution</div><div class="tl-desc">Problem understanding, users, and central value proposition.</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="tl-day">6 min</div><div><div class="tl-title">Live Demonstration</div><div class="tl-desc">Diagnostic, adaptation, tutoring, assessment, profile update, educator dashboard.</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="tl-day">2 min</div><div><div class="tl-title">Architecture & Data</div><div class="tl-desc">System components, models/APIs, dataset use, adaptation logic.</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="tl-day">4–5 min</div><div><div class="tl-title">Judges' Questions & Viva</div><div class="tl-desc">Technical, educational, dataset, ethical, and originality questions. ALL members must be ready.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Grounds for Disqualification</div>
+    <div class="card-body">
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> Plagiarism or submitting another team's work</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> A copied complete platform presented as newly built</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> Falsified AI/resource disclosure or fabricated commit history</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> Use of real personally identifiable student data</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> A non-functional or misleading demo presented as working</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> Inability to provide submitted code or required access</div>
+      <div class="checklist-item"><span style="color:var(--color-text-danger)">✗</span> Deliberate interference with another team or infrastructure</div>
+    </div>
+  </div>
+</div>
+
+<!-- INSIGHTS PANEL -->
+<div id="p-insights" class="panel">
+  <div class="card">
+    <div class="card-title" style="color:var(--color-text-success)"><i class="ti ti-star" aria-hidden="true"></i> Package Strengths</div>
+    <div class="card-body">
+      <div class="checklist-item"><span class="check-icon">✓</span> Extremely well-structured and complete — no missing components</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Organizer-provided starter academic source (OOP Pack) gives a verified S001 immediately</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Excel template pre-built with all 13 sheets, headers, and sample rows</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Challenge Brief is clear on what will and won't be accepted — no ambiguity</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Mastery scoring guidance is provided with explicit 5-tier scale</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> All 5 learner profile types named explicitly (Beginner, Fast-careless, Memorizer, Advanced, Mixed)</div>
+      <div class="checklist-item"><span class="check-icon">✓</span> Misconceptions for all 6 concepts are seeded in the starter pack</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--color-text-warning)"><i class="ti ti-alert-circle" aria-hidden="true"></i> Critical Risks for Teams</div>
+    <div class="card-body">
+      <div class="checklist-item"><span style="color:var(--color-text-warning)">⚠</span> Dataset must be used by the working app — a disconnected workbook loses significant marks</div>
+      <div class="checklist-item"><span style="color:var(--color-text-warning)">⚠</span> Hidden judge testing is designed to expose hardcoded/scripted demos — real adaptation is mandatory</div>
+      <div class="checklist-item"><span style="color:var(--color-text-warning)">⚠</span> All AI-generated content must be human-reviewed — unreviewed rows are explicitly disqualified from the count</div>
+      <div class="checklist-item"><span style="color:var(--color-text-warning)">⚠</span> Every team member must be able to explain any random line of code or dataset row during viva</div>
+      <div class="checklist-item"><span style="color:var(--color-text-warning)">⚠</span> Only 24 hours — prioritise the 10 mandatory components before any optional features</div>
+      <div class="checklist-item"><span style="color:var(--color-text-warning)">⚠</span> Internet/deployment reliability is the team's responsibility — have a local backup and screen recording ready</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--color-text-info)"><i class="ti ti-bulb" aria-hidden="true"></i> Recommended Build Priority (24-hour plan)</div>
+    <div class="card-body">
+      <div class="checklist-item"><span style="color:var(--color-text-info);font-weight:500">Hour 0–2</span> Read all docs, finalise tech stack, divide team tasks</div>
+      <div class="checklist-item"><span style="color:var(--color-text-info);font-weight:500">Hour 2–6</span> Build dataset: ContentChunks, QuestionBank, Misconceptions, HintLadders</div>
+      <div class="checklist-item"><span style="color:var(--color-text-info);font-weight:500">Hour 6–10</span> Build LearnerProfiles, Interactions, AdaptationRules, EducatorAlerts</div>
+      <div class="checklist-item"><span style="color:var(--color-text-info);font-weight:500">Hour 10–16</span> Build core prototype: diagnostic, learner profile, teaching engine, assessment</div>
+      <div class="checklist-item"><span style="color:var(--color-text-info);font-weight:500">Hour 16–20</span> Integrate dataset into app, build educator dashboard, hint system</div>
+      <div class="checklist-item"><span style="color:var(--color-text-info);font-weight:500">Hour 20–22</span> Test all 10 mandatory components, record backup video</div>
+      <div class="checklist-item"><span style="color:var(--color-text-info);font-weight:500">Hour 22–24</span> Complete reports, fill submission pack, prepare slides</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-terminal" aria-hidden="true"></i> Allowed Technology Stack</div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="badge b-blue">LLM APIs (GPT, Gemini, Claude)</span>
+        <span class="badge b-blue">RAG / Vector DBs</span>
+        <span class="badge b-blue">Open-source local models</span>
+        <span class="badge b-green">Agent frameworks</span>
+        <span class="badge b-green">ML/DL libraries</span>
+        <span class="badge b-green">SQL / NoSQL DBs</span>
+        <span class="badge b-gray">Cloud services</span>
+        <span class="badge b-gray">Pre-trained models</span>
+        <span class="badge b-gray">Coding assistants</span>
+        <span class="badge b-warn">UI templates (if disclosed)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="ti ti-sparkles" aria-hidden="true"></i> Optional Bonus Features</div>
+    <div class="card-body">
+      <div class="badge-row">
+        <span class="badge b-gray">Voice interaction / TTS</span>
+        <span class="badge b-gray">Roman Urdu support</span>
+        <span class="badge b-gray">Knowledge graph</span>
+        <span class="badge b-gray">Multi-agent architecture</span>
+        <span class="badge b-gray">Auto curriculum sequencing</span>
+        <span class="badge b-gray">Accessibility support</span>
+        <span class="badge b-gray">Explainable AI</span>
+        <span class="badge b-gray">Offline model fallback</span>
+        <span class="badge b-gray">LMS integration</span>
+        <span class="badge b-gray">Auto-generated visual explanations</span>
+      </div>
+      <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:8px">Bonus features only earn marks after all mandatory components are functional.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+function toggleComp(el){
+  el.classList.toggle('open');
+}
+</script>
